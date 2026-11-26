@@ -2,13 +2,13 @@
 # vpc creation
 ############
 
-resource "aws_vpc" "eks_vpc" {
+resource "aws_vpc" "clops_vpc" {
   cidr_block                           = var.vpc_cidr
   enable_dns_hostnames                 = var.enable_dns_hostnames
   enable_dns_support                   = var.enable_dns_support
   enable_network_address_usage_metrics = var.enable_network_address_usage_metrics
   tags = {
-    "Name" = "eks-vpc"
+    "Name" = "clops-vpc"
   }
 }
 
@@ -19,7 +19,7 @@ resource "aws_vpc" "eks_vpc" {
 resource "aws_subnet" "routable_subnet-1" {
   availability_zone       = data.aws_availability_zones.available_zones.names[0]
   cidr_block              = var.routable_subnet-1
-  vpc_id                  = aws_vpc.eks_vpc.id
+  vpc_id                  = aws_vpc.clops_vpc.id
   map_public_ip_on_launch = true
   tags = {
     "Name" = "routable_subnet-1"
@@ -29,7 +29,7 @@ resource "aws_subnet" "routable_subnet-1" {
 resource "aws_subnet" "routable_subnet-2" {
   availability_zone       = data.aws_availability_zones.available_zones.names[1]
   cidr_block              = var.routable_subnet-2
-  vpc_id                  = aws_vpc.eks_vpc.id
+  vpc_id                  = aws_vpc.clops_vpc.id
   map_public_ip_on_launch = true
   tags = {
     "Name" = "routable_subnet-2"
@@ -39,7 +39,7 @@ resource "aws_subnet" "routable_subnet-2" {
 resource "aws_subnet" "routable_subnet-3" {
   availability_zone       = data.aws_availability_zones.available_zones.names[2]
   cidr_block              = var.routable_subnet-3
-  vpc_id                  = aws_vpc.eks_vpc.id
+  vpc_id                  = aws_vpc.clops_vpc.id
   map_public_ip_on_launch = true
   tags = {
     "Name" = "routable_subnet-3"
@@ -53,7 +53,7 @@ resource "aws_subnet" "routable_subnet-3" {
 resource "aws_subnet" "non-routable_subnet-1" {
   availability_zone = data.aws_availability_zones.available_zones.names[3]
   cidr_block        = var.non-routable_subnet-1
-  vpc_id            = aws_vpc.eks_vpc.id
+  vpc_id            = aws_vpc.clops_vpc.id
   tags = {
     "Name" = "non-routable_subnet-1"
   }
@@ -62,7 +62,7 @@ resource "aws_subnet" "non-routable_subnet-1" {
 resource "aws_subnet" "non-routable_subnet-2" {
   availability_zone = data.aws_availability_zones.available_zones.names[4]
   cidr_block        = var.non-routable_subnet-2
-  vpc_id            = aws_vpc.eks_vpc.id
+  vpc_id            = aws_vpc.clops_vpc.id
   tags = {
     "Name" = "non-routable_subnet-2"
   }
@@ -71,7 +71,7 @@ resource "aws_subnet" "non-routable_subnet-2" {
 resource "aws_subnet" "non-routable_subnet-3" {
   availability_zone = data.aws_availability_zones.available_zones.names[5]
   cidr_block        = var.non-routable_subnet-3
-  vpc_id            = aws_vpc.eks_vpc.id
+  vpc_id            = aws_vpc.clops_vpc.id
   tags = {
     "Name" = "non-routable_subnet-3"
   }
@@ -82,7 +82,7 @@ resource "aws_subnet" "non-routable_subnet-3" {
 #############
 
 resource "aws_internet_gateway" "igw1" {
-  vpc_id = aws_vpc.eks_vpc.id
+  vpc_id = aws_vpc.clops_vpc.id
   tags = {
     "Name" = "internet-gateway"
   }
@@ -93,7 +93,7 @@ resource "aws_internet_gateway" "igw1" {
 ############################
 
 resource "aws_route_table" "route_table_igw" {
-  vpc_id = aws_vpc.eks_vpc.id
+  vpc_id = aws_vpc.clops_vpc.id
   route {
     cidr_block = var.igw_routable_cidr_id
     gateway_id = aws_internet_gateway.igw1.id
@@ -138,7 +138,7 @@ resource "aws_nat_gateway" "nat_gateway" {
 ## rouate table for private subnets
 
 resource "aws_route_table" "non-routable-subnet-route-1" {
-  vpc_id = aws_vpc.eks_vpc.id
+  vpc_id = aws_vpc.clops_vpc.id
   route {
     cidr_block = var.non-routable_cidr-route
     gateway_id = aws_nat_gateway.nat_gateway.id
@@ -149,7 +149,7 @@ resource "aws_route_table" "non-routable-subnet-route-1" {
 }
 
 resource "aws_route_table" "non-routable-subnet-route-2" {
-  vpc_id = aws_vpc.eks_vpc.id
+  vpc_id = aws_vpc.clops_vpc.id
   route {
     cidr_block = var.non-routable_cidr-route
     gateway_id = aws_nat_gateway.nat_gateway.id
@@ -160,7 +160,7 @@ resource "aws_route_table" "non-routable-subnet-route-2" {
 }
 
 resource "aws_route_table" "non-routable-subnet-route-3" {
-  vpc_id = aws_vpc.eks_vpc.id
+  vpc_id = aws_vpc.clops_vpc.id
   route {
     cidr_block = var.non-routable_cidr-route
     gateway_id = aws_nat_gateway.nat_gateway.id
